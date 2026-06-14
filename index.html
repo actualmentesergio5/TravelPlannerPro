@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Planner Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- MODAL REGISTRO -->
+  <div id="registerModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-hero">
+        <span class="modal-icon">✈️</span>
+        <h2>Bienvenido a<br/><span class="brand-gradient">Travel Planner Pro</span></h2>
+        <p>Cuéntanos sobre ti para personalizar tu experiencia</p>
+      </div>
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="reg-name">Nombre completo</label>
+          <input type="text" id="reg-name" placeholder="Ej: María García" autocomplete="off" />
+          <span class="field-error" id="err-name"></span>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Correo electrónico</label>
+          <input type="email" id="reg-email" placeholder="tu@email.com" autocomplete="off" />
+          <span class="field-error" id="err-email"></span>
+        </div>
+        <div class="form-group">
+          <label for="reg-country">País de residencia</label>
+          <input type="text" id="reg-country" placeholder="Ej: Colombia" autocomplete="off" />
+          <span class="field-error" id="err-country"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Comenzar aventura →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">🌍</span>
+      <span class="brand-name">TravelPro</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-section="search">
+        <span class="nav-icon">🔍</span><span class="nav-label">Buscar País</span>
+      </a>
+      <a href="#" class="nav-item" data-section="favorites">
+        <span class="nav-icon">❤️</span><span class="nav-label">Favoritos</span>
+      </a>
+      <a href="#" class="nav-item" data-section="history">
+        <span class="nav-icon">🕐</span><span class="nav-label">Historial</span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle" title="Cambiar tema">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Modo Claro</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HAMBURGER -->
+  <button class="hamburger" id="hamburger">☰</button>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="user-greeting" id="userGreeting">Cargando...</span>
+        <div class="user-avatar" id="userAvatar">?</div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN: DASHBOARD -->
+    <section class="section active" id="section-dashboard">
+      <div class="welcome-banner" id="welcomeBanner">
+        <div class="welcome-text">
+          <p class="welcome-sub">Listo para explorar</p>
+          <h2 id="welcomeName">¡Hola, Viajero!</h2>
+          <p id="welcomeHome"></p>
+        </div>
+        <span class="welcome-emoji">🗺️</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">🌍</span>
+          <div class="stat-info">
+            <span class="stat-value" id="statCountries">0</span>
+            <span class="stat-label">Países explorados</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">❤️</span>
+          <div class="stat-info">
+            <span class="stat-value" id="statFavCountries">0</span>
+            <span class="stat-label">Destinos favoritos</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">⭐</span>
+          <div class="stat-info">
+            <span class="stat-value" id="statFavAttractions">0</span>
+            <span class="stat-label">Atracciones favoritas</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">📋</span>
+          <div class="stat-info">
+            <span class="stat-value" id="statHistory">0</span>
+            <span class="stat-label">Consultas totales</span>
+          </div>
+        </div>
+      </div>
+      <div class="quick-search">
+        <h3>¿A dónde viajas hoy?</h3>
+        <div class="quick-chips">
+          <button class="chip" data-country="Japan">🇯🇵 Japón</button>
+          <button class="chip" data-country="France">🇫🇷 Francia</button>
+          <button class="chip" data-country="Canada">🇨🇦 Canadá</button>
+          <button class="chip" data-country="Brazil">🇧🇷 Brasil</button>
+          <button class="chip" data-country="Australia">🇦🇺 Australia</button>
+          <button class="chip" data-country="Italy">🇮🇹 Italia</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: BÚSQUEDA -->
+    <section class="section" id="section-search">
+      <div class="search-bar-wrap">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Busca un país: Francia, Japón, Brasil..." />
+          <button class="btn btn-primary" id="searchBtn">Buscar</button>
+        </div>
+      </div>
+
+      <!-- Loader -->
+      <div class="loader hidden" id="loader">
+        <div class="spinner"></div>
+        <p>Explorando el destino...</p>
+      </div>
+
+      <!-- Error -->
+      <div class="error-msg hidden" id="errorMsg">
+        <span>⚠️</span>
+        <p id="errorText">Ocurrió un error.</p>
+      </div>
+
+      <!-- Resultado del país -->
+      <div id="countryResult" class="hidden">
+
+        <!-- INFO GENERAL -->
+        <div class="result-header">
+          <img id="countryFlag" src="" alt="Bandera" class="country-flag" />
+          <div class="country-header-info">
+            <h2 id="countryName"></h2>
+            <span class="country-region" id="countryRegionBadge"></span>
+            <button class="btn btn-fav" id="favCountryBtn">❤️ Guardar destino</button>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <span class="info-label">🏙️ Capital</span>
+            <span class="info-value" id="countryCapital">—</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label">🌎 Región</span>
+            <span class="info-value" id="countryRegion">—</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label">📍 Subregión</span>
+            <span class="info-value" id="countrySubregion">—</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label">👥 Población</span>
+            <span class="info-value" id="countryPopulation">—</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label">💰 Moneda</span>
+            <span class="info-value" id="countryCurrency">—</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label">🗣️ Idioma</span>
+            <span class="info-value" id="countryLanguage">—</span>
+          </div>
+        </div>
+
+        <!-- CLIMA -->
+        <div class="section-divider">
+          <h3>🌤️ Clima actual en la capital</h3>
+        </div>
+        <div class="weather-card" id="weatherCard">
+          <div class="weather-main">
+            <span class="weather-emoji" id="weatherEmoji">🌡️</span>
+            <div>
+              <span class="weather-temp" id="weatherTemp">—</span>
+              <p class="weather-desc" id="weatherDesc">—</p>
+            </div>
+          </div>
+          <div class="weather-details">
+            <div class="weather-detail">
+              <span>💧 Humedad</span>
+              <strong id="weatherHumidity">—</strong>
+            </div>
+            <div class="weather-detail">
+              <span>💨 Viento</span>
+              <strong id="weatherWind">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONVERSOR -->
+        <div class="section-divider">
+          <h3>💱 Conversión de moneda</h3>
+        </div>
+        <div class="currency-card">
+          <div class="currency-form">
+            <input type="number" id="currencyAmount" placeholder="100" value="100" min="0" />
+            <select id="currencyFrom">
+              <option value="USD">USD 🇺🇸</option>
+              <option value="COP">COP 🇨🇴</option>
+              <option value="EUR">EUR 🇪🇺</option>
+              <option value="GBP">GBP 🇬🇧</option>
+            </select>
+            <span class="currency-arrow">→</span>
+            <span class="currency-to-label" id="currencyToLabel">?</span>
+            <button class="btn btn-primary" id="convertBtn">Convertir</button>
+          </div>
+          <div class="currency-result hidden" id="currencyResult">
+            <span id="currencyResultText"></span>
+          </div>
+        </div>
+
+        <!-- ATRACCIONES -->
+        <div class="section-divider">
+          <h3>🏛️ Atracciones turísticas</h3>
+        </div>
+        <div class="loader hidden" id="attractionsLoader">
+          <div class="spinner"></div>
+          <p>Buscando atracciones...</p>
+        </div>
+        <div class="attractions-grid" id="attractionsGrid"></div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN: FAVORITOS -->
+    <section class="section" id="section-favorites">
+      <div class="favorites-tabs">
+        <button class="tab-btn active" data-tab="fav-countries">🌍 Países favoritos</button>
+        <button class="tab-btn" data-tab="fav-attractions">⭐ Atracciones favoritas</button>
+      </div>
+      <div class="tab-content active" id="fav-countries">
+        <div class="fav-grid" id="favCountriesGrid">
+          <div class="empty-state">
+            <span>🗺️</span>
+            <p>No tienes destinos favoritos aún.<br/>¡Explora el mundo!</p>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" id="fav-attractions">
+        <div class="fav-grid" id="favAttractionsGrid">
+          <div class="empty-state">
+            <span>🏛️</span>
+            <p>No tienes atracciones favoritas aún.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: HISTORIAL -->
+    <section class="section" id="section-history">
+      <div class="history-header">
+        <h3>Consultas recientes</h3>
+        <button class="btn btn-danger" id="clearHistoryBtn">🗑️ Limpiar historial</button>
+      </div>
+      <div id="historyList">
+        <div class="empty-state">
+          <span>🕐</span>
+          <p>Tu historial aparecerá aquí.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/countries.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/currency.js"></script>
+  <script src="js/tourism.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
